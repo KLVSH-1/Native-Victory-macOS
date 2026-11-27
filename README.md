@@ -90,7 +90,7 @@ git clone https://github.com/LakshanSivakumar/Native-Victory-macOS.git
 cd Native-Victory-macOS && tools/macos/native-setup.sh
 ```
 
-The setup script checks Rosetta, the Xcode command line tools, rustup and the Metal Shader Converter. It tells you exactly what to install if anything is missing, then builds `victory`.
+The setup script checks your macOS version, Rosetta, the Xcode command line tools, rustup and the Metal Shader Converter. It tells you exactly what to install if anything is missing, then builds `victory`.
 
 **2. Run the game.**
 

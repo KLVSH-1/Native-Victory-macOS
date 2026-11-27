@@ -19,6 +19,14 @@ find_rustup() {
   return 1
 }
 
+# Whether a macOS version (sw_vers -productVersion, such as 14.7.1) is older
+# than the port needs. Rosetta runs the game's AVX2 code only from macOS 15.
+# A version this cannot read is not called too old.
+macos_too_old() {
+  local major="${1%%.*}"
+  [[ "$major" =~ ^[0-9]+$ ]] && (( 10#$major < 15 ))
+}
+
 # The console model run-native.sh reports when --console is not given, from the
 # Mac's RAM in whole GiB. Series X declares 13.5 GiB of title memory: more than
 # Metal's working set on 16 GB Macs (#8), and it can still run out of GPU

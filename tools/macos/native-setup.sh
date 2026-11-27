@@ -12,7 +12,12 @@ fail() { printf '  \033[31mfail\033[0m  %s\n' "$1"; exit 1; }
 echo "Checking your Mac"
 [[ "$(uname -s)" == Darwin ]] || fail "this script is for macOS"
 [[ "$(uname -m)" == arm64 ]] || fail "an Apple Silicon Mac (M1 or newer) is required"
-ok "Apple Silicon, macOS $(sw_vers -productVersion)"
+source tools/macos/native-binary.sh
+macos=$(sw_vers -productVersion)
+if macos_too_old "$macos"; then
+  fail "macOS 15 or newer is required and this is macOS $macos: Rosetta runs the game's AVX2 code only from macOS 15"
+fi
+ok "Apple Silicon, macOS $macos"
 
 if arch -x86_64 /usr/bin/true 2>/dev/null; then ok "Rosetta 2"
 else fail "Rosetta 2 is missing: run  softwareupdate --install-rosetta --agree-to-license"; fi
@@ -20,7 +25,6 @@ else fail "Rosetta 2 is missing: run  softwareupdate --install-rosetta --agree-t
 if xcode-select -p >/dev/null 2>&1; then ok "Xcode command line tools"
 else fail "Xcode command line tools are missing: run  xcode-select --install"; fi
 
-source tools/macos/native-binary.sh
 if ! find_rustup; then
   fail "rustup is missing: install it from https://rustup.rs (Homebrew's plain 'rust' package will not work)"
 elif [[ -n "$rustup_found" ]]; then
